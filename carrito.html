@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>1000articulos - Carrito</title>
+    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="icon" type="image/png" href="img/logo.png" />
+</head>
+
+<body>
+    <header class="header-fixed">
+        <div class="header-top">
+            <img src="img/logo.png" alt="Logo 1000articulos" class="logo" />
+            <h1 class="site-title">1000articulos</h1>
+        </div>
+        <div class="header-menu">
+
+            <div class="menu-left"></div>
+
+            <nav class="menu-center">
+                <ul>
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="catalogo.html">Catálogo</a></li>
+                    <li><a href="vender.html">Vender</a></li>
+                    <li><a href="login.html">Iniciar Sesión</a></li>
+                    <li><a href="registro.html">Registrarse</a></li>
+                </ul>
+            </nav>
+
+            <a href="carrito.html" class="carrito-btn">
+                <img src="img/carrito.png" alt="Carrito">
+            </a>
+
+        </div>
+    </header>
+
+    <main class="main-content">
+        <h2>Carrito de compras</h2>
+        <p>Aquí puedes ver los productos que has añadido a tu carrito.</p>
+
+        <table class="carrito-table">
+            <thead>
+                <tr>
+                    <th>Producto</th>
+                    <th>Precio (€)</th>
+                    <th>Cantidad</th>
+                    <th>Subtotal (€)</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Producto A</td>
+                    <td>25.00</td>
+                    <td>
+                        <button class="btn btn-cart">-</button>
+                        1
+                        <button class="btn btn-cart">+</button>
+                    </td>
+                    <td>25.00</td>
+                    <td><button class="btn btn-cart">Eliminar</button></td>
+                </tr>
+                <tr>
+                    <td>Producto B</td>
+                    <td>40.00</td>
+                    <td>
+                        <button class="btn btn-cart">-</button>
+                        2
+                        <button class="btn btn-cart">+</button>
+                    </td>
+                    <td>80.00</td>
+                    <td><button class="btn btn-cart">Eliminar</button></td>
+                </tr>
+            </tbody>
+            <tfoot>
+                <tr>
+                    <td colspan="4" style="text-align:right; font-weight:bold;">Total:</td>
+                    <td>105.00</td>
+                </tr>
+            </tfoot>
+        </table>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <p>© 2025 1000articulos – Todos los derechos reservados</p>
+            <a href="contacto.html" class="footer-link">Contacto</a>
+        </div>
+    </footer>
+</body>
+
+</html>

@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>1000articulos - Contacto</title>
+
+    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="icon" type="image/png" href="img/logo.png" />
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+
+<body>
+    <header class="header-fixed">
+        <div class="header-top">
+            <img src="img/logo.png" alt="Logo 1000articulos" class="logo" />
+            <h1 class="site-title">1000articulos</h1>
+        </div>
+
+        <div class="header-menu">
+            <div></div>
+            <nav class="menu-center">
+                <ul>
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="catalogo.html">Catálogo</a></li>
+                    <li><a href="vender.html">Vender</a></li>
+                    <li><a href="login.html">Iniciar Sesión</a></li>
+                    <li><a href="registro.html">Registrarse</a></li>
+                </ul>
+            </nav>
+
+            <div class="carrito-btn">
+                <a href="carrito.html">
+                    <img src="img/carrito.png" alt="Carrito" />
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <h2>Contacto</h2>
+        <p>¿Tienes algún problema? Rellena el formulario y te ayudaremos.</p>
+
+        <form class="form-vender" id="form-contacto" action="#" method="post">
+
+            <label for="tipo">Tipo de problema:</label>
+            <select id="tipo" name="tipo" required>
+                <option value="">Selecciona una opción...</option>
+                <option value="cuenta">Problema con mi cuenta</option>
+                <option value="compra">Problema con una compra</option>
+                <option value="venta">Problema con una venta</option>
+                <option value="otro">Otro</option>
+            </select>
+
+            <label for="correo">Correo de contacto:</label>
+            <input type="email" id="correo" name="correo" placeholder="tuemail@correo.com" required />
+
+            <label for="mensaje">Explica tu problema:</label>
+            <textarea id="mensaje" name="mensaje" rows="5" required></textarea>
+
+            <button type="submit" class="btn-detail">Enviar mensaje</button>
+
+            <div id="contacto-errores" style="color:red; display:none;"></div>
+        </form>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <p>© 2025 1000articulos – Todos los derechos reservados</p>
+            <a href="contacto.html" class="footer-link">Contacto</a>
+        </div>
+    </footer>
+
+    <script>
+        $(document).ready(function () {
+            $('#form-contacto').submit(function (e) {
+                e.preventDefault();
+
+                let errores = [];
+                const tipo = $('#tipo').val();
+                const correo = $('#correo').val().trim();
+                const mensaje = $('#mensaje').val().trim();
+
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+                if (!tipo) errores.push("Selecciona un tipo de problema.");
+                if (!emailRegex.test(correo)) errores.push("Introduce un correo válido.");
+                if (mensaje.length < 10) errores.push("El mensaje debe tener al menos 10 caracteres.");
+
+                if (errores.length > 0) {
+                    alert(errores.join("\n"));
+                } else {
+                    alert("Mensaje enviado correctamente. ¡Gracias por contactarnos!");
+                    this.reset();
+                }
+            });
+        });
+    </script>
+
+</body>
+
+</html>

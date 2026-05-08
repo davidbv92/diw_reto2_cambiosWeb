@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>1000articulos - Electrónica</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="icon" type="image/png" href="img/logo.png" />
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+
+<body>
+  <header class="header-fixed">
+    <div class="header-top">
+      <img src="img/logo.png" alt="Logo 1000articulos" class="logo" />
+      <h1 class="site-title">1000articulos</h1>
+    </div>
+    <div class="header-menu">
+
+      <div class="menu-left"></div>
+
+      <nav class="menu-center">
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="catalogo.html">Catálogo</a></li>
+          <li><a href="vender.html">Vender</a></li>
+          <li><a href="login.html">Iniciar Sesión</a></li>
+          <li><a href="registro.html">Registrarse</a></li>
+        </ul>
+      </nav>
+
+      <a href="carrito.html" class="carrito-btn">
+        <img src="img/carrito.png" alt="Carrito">
+      </a>
+
+    </div>
+  </header>
+
+  <main class="main-content">
+    <h2>Electrónica</h2>
+    <p>Explora nuestros artículos de electrónica disponibles.</p>
+
+    <!-- 💰 FILTRO (NUEVO) -->
+    <div style="text-align:center; margin:15px;">
+      <label>Precio máximo:</label>
+      <input type="number" id="precioMax" placeholder="Ej: 150">
+      <button id="filtrar">Filtrar</button>
+      <button id="reset">Reset</button>
+    </div>
+
+    <section class="catalog-grid">
+
+      <article class="product-card" data-precio="100">
+        <img src="img/movil.png" alt="Movil" />
+        <h3>Móvil</h3>
+        <p class="price">100€</p>
+        <div class="btn-group">
+          <button class="btn btn-detail">Ver detalle</button>
+          <button class="btn btn-cart">Añadir al carrito</button>
+        </div>
+      </article>
+
+    </section>
+  </main>
+
+  <!-- 🪟 MODAL (NUEVO) -->
+  <div id="modal" class="modal">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <h2 id="modal-title"></h2>
+      <p id="modal-price"></p>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-content">
+      <p>© 2025 1000articulos – Todos los derechos reservados</p>
+      <a href="contacto.html" class="footer-link">Contacto</a>
+    </div>
+  </footer>
+
+  <!-- ⚙️ JQUERY -->
+  <script>
+    $(document).ready(function () {
+
+      // 🪟 MODAL
+      $(".btn-detail").click(function () {
+        let card = $(this).closest(".product-card");
+        let title = card.find("h3").text();
+        let price = card.find(".price").text();
+
+        $("#modal-title").text(title);
+        $("#modal-price").text(price);
+
+        $("#modal").fadeIn();
+      });
+
+      $(".close").click(function () {
+        $("#modal").fadeOut();
+      });
+
+      $(window).click(function (e) {
+        if ($(e.target).is("#modal")) {
+          $("#modal").fadeOut();
+        }
+      });
+
+      // 💰 FILTRO
+      $("#filtrar").click(function () {
+        let max = parseFloat($("#precioMax").val());
+
+        $(".product-card").each(function () {
+          let precio = parseFloat($(this).data("precio"));
+
+          if (!max || precio <= max) {
+            $(this).show();
+          } else {
+            $(this).hide();
+          }
+        });
+      });
+
+      // 🔄 RESET
+      $("#reset").click(function () {
+        $(".product-card").show();
+        $("#precioMax").val("");
+      });
+
+    });
+  </script>
+
+</body>
+
+</html>
